@@ -16,6 +16,17 @@
       0% { transform: translateY(0) scale(1); opacity: 1; }
       100% { transform: translateY(-600px) scale(1.5); opacity: 0; }
     }
+
+    /* Falling emojis */
+    .emoji {
+      position: absolute;
+      font-size: 28px;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
   </style>
 </head>
 <body class="min-h-screen bg-gradient-to-br from-pink-200 via-red-200 to-pink-400 flex flex-col items-center justify-start relative overflow-hidden">
@@ -73,6 +84,26 @@
     <p id="loveText" class="mt-4 text-lg font-semibold text-gray-800"></p>
   </section>
 
+  <!-- Video Section -->
+  <section class="mt-12 w-11/12 md:w-2/3 bg-white rounded-2xl p-6 shadow-lg text-center">
+    <h2 class="text-2xl font-bold text-pink-600 mb-4">A Special Memory 🎥</h2>
+    <video controls autoplay loop class="rounded-xl shadow-lg mx-auto w-full max-h-96">
+      <source src="VID_20250918_230344_353.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </section>
+
+  <!-- Proposal Section -->
+  <section class="mt-12 w-11/12 md:w-2/3 bg-white rounded-2xl p-6 shadow-lg text-center">
+    <h2 class="text-2xl font-bold text-pink-600 mb-4">Will you be my life partner? 💍</h2>
+    <p class="text-gray-700 mb-4">I’m sure I’ll be with you till my last breath ❤️</p>
+    <div class="flex justify-center gap-6">
+      <button onclick="yesClicked()" class="px-6 py-2 bg-pink-500 text-white rounded-full shadow-lg hover:bg-pink-600">Yes 💖</button>
+      <button onclick="noClicked()" class="px-6 py-2 bg-gray-300 text-gray-700 rounded-full shadow-lg hover:bg-gray-400">No 😢</button>
+    </div>
+    <p id="response" class="mt-4 text-lg font-semibold text-gray-800"></p>
+  </section>
+
   <script>
     // Floating hearts generator
     function createHeart() {
@@ -82,12 +113,11 @@
       heart.style.left = Math.random() * window.innerWidth + "px";
       heart.style.top = "100vh";
       document.getElementById("hearts").appendChild(heart);
-
       setTimeout(() => { heart.remove(); }, 6000);
     }
     setInterval(createHeart, 700);
 
-    // Countdown to 1-year anniversary (19 March 2026)
+    // Countdown
     const countdownEl = document.getElementById("countdown");
     function updateCountdown() {
       const targetDate = new Date("March 19, 2026 00:00:00");
@@ -111,6 +141,27 @@
       loveMeter.style.width = "100%";
       loveText.textContent = "Our Love Has Broken the Meter! 💥💖";
     }, 2000);
+
+    // Falling emojis when YES is clicked
+    function yesClicked() {
+      document.getElementById("response").textContent = "Yay! You made me the happiest 💞";
+      const emojis = ["🥰", "💗", "😘", "😍", "🍂", "🍁"];
+      setInterval(() => {
+        const emoji = document.createElement("div");
+        emoji.classList.add("emoji");
+        emoji.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+        emoji.style.left = Math.random() * window.innerWidth + "px";
+        emoji.style.top = "-50px";
+        emoji.style.animationDuration = (3 + Math.random() * 2) + "s";
+        document.body.appendChild(emoji);
+        setTimeout(() => emoji.remove(), 5000);
+      }, 300);
+    }
+
+    // If NO is clicked
+    function noClicked() {
+      document.getElementById("response").textContent = "Oops 😅 wrong button! Try again 😉";
+    }
   </script>
 </body>
 </html>
