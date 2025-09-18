@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy 6 Months My Love ❤️</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      color: #ff4d6d;
+      font-size: 24px;
+      animation: float 6s linear infinite;
+    }
+    @keyframes float {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-600px) scale(1.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-pink-200 via-red-200 to-pink-400 flex flex-col items-center justify-start relative overflow-hidden">
+
+  <!-- Floating hearts -->
+  <div id="hearts"></div>
+
+  <!-- Welcome Message -->
+  <header class="text-center mt-12">
+    <h1 class="text-4xl md:text-6xl font-bold text-white drop-shadow-lg">Happy 6 Months, My Love ❤️</h1>
+    <p class="text-lg md:text-2xl text-white mt-4">Since 19 March 2025 → 19 September 2025</p>
+  </header>
+
+  <!-- Timeline -->
+  <section class="mt-12 w-11/12 md:w-2/3 bg-white rounded-2xl p-6 shadow-lg">
+    <h2 class="text-2xl font-bold text-pink-600 mb-4 text-center">Our Journey</h2>
+    <div class="space-y-4">
+      <div class="border-l-4 border-pink-400 pl-4">
+        <p class="font-semibold text-pink-700">19 March 2025</p>
+        <p>💞 The day our beautiful journey began.</p>
+      </div>
+      <div class="border-l-4 border-red-400 pl-4">
+        <p class="font-semibold text-red-700">19 June 2025</p>
+        <p>🌸 3 months of endless memories together.</p>
+      </div>
+      <div class="border-l-4 border-pink-600 pl-4">
+        <p class="font-semibold text-pink-700">19 September 2025</p>
+        <p>❤️ 6 months of love, laughter, and happiness.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Love Letter -->
+  <section class="mt-12 w-11/12 md:w-2/3 bg-white rounded-2xl p-6 shadow-lg text-center">
+    <h2 class="text-2xl font-bold text-pink-600 mb-4">A Letter for You 💌</h2>
+    <p class="text-gray-700 leading-relaxed">
+      My love, these six months with you have been the most magical time of my life.  
+      Every smile, every laugh, and every moment with you has made me fall deeper in love.  
+      I’m so grateful for you and I promise to keep loving you more each day. 💖
+    </p>
+  </section>
+
+  <!-- Countdown -->
+  <section class="mt-12 w-11/12 md:w-2/3 bg-white rounded-2xl p-6 shadow-lg text-center">
+    <h2 class="text-2xl font-bold text-pink-600 mb-4">Countdown to Our 1-Year Anniversary 🎉</h2>
+    <p id="countdown" class="text-xl font-semibold text-gray-800"></p>
+  </section>
+
+  <!-- Love Meter -->
+  <section class="mt-12 w-11/12 md:w-2/3 bg-white rounded-2xl p-6 shadow-lg text-center">
+    <h2 class="text-2xl font-bold text-pink-600 mb-4">Love Meter 💘</h2>
+    <div class="relative w-full h-8 bg-gray-200 rounded-full overflow-hidden">
+      <div id="loveMeter" class="h-8 bg-pink-500 transition-all duration-1000 ease-in-out"></div>
+    </div>
+    <p id="loveText" class="mt-4 text-lg font-semibold text-gray-800"></p>
+  </section>
+
+  <script>
+    // Floating hearts generator
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.top = "100vh";
+      document.getElementById("hearts").appendChild(heart);
+
+      setTimeout(() => { heart.remove(); }, 6000);
+    }
+    setInterval(createHeart, 700);
+
+    // Countdown to 1-year anniversary (19 March 2026)
+    const countdownEl = document.getElementById("countdown");
+    function updateCountdown() {
+      const targetDate = new Date("March 19, 2026 00:00:00");
+      const now = new Date();
+      const diff = targetDate - now;
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      countdownEl.textContent = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Love Meter burst
+    const loveMeter = document.getElementById("loveMeter");
+    const loveText = document.getElementById("loveText");
+    setTimeout(() => {
+      loveMeter.style.width = "100%";
+      loveText.textContent = "Our Love Has Broken the Meter! 💥💖";
+    }, 2000);
+  </script>
+</body>
+</html>
